@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yunlong's Switch Cartridge Shelf</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero-3d">
+    <canvas id="cart-canvas"></canvas>
+
+    <div class="hero-caption">
+        <h1>The Cartridge Shelf</h1>
+        <p>every game i've actually finished (and a few i haven't)</p>
+    </div>
+
+    <div class="hint-tag">drag to rotate &middot; click a cartridge to inspect it</div>
+
+    <div class="hud" id="hud"></div>
+</section>
+
+<section class="bio-strip">
+    <div>
+        <h2>Who's Behind the Shelf</h2>
+        <p>
+            Hi, I'm Yunlong Wang — I study Computing Science at Griffith College Dublin,
+            and most of my free time goes into whatever cartridge is currently in my
+            Switch. This shelf is basically my gaming diary, rebuilt in 3D because a
+            plain list of titles felt like underselling the collection.
+        </p>
+        <p>
+            Away from the shelf, I also spend time on the more technical side of the
+            internet — the terminal on the right is a running log from that side project.
+        </p>
+    </div>
+
+    <div class="terminal-card">
+        <div class="tc-head">
+            <span class="tc-dot"></span><span class="tc-dot"></span><span class="tc-dot"></span>
+        </div>
+        <div class="tc-line"><span class="prompt">&gt;</span> whoami</div>
+        <div class="tc-line tc-comment">Yunlong Wang — Computing Science, Griffith College Dublin</div>
+        <div class="tc-line"><span class="prompt">&gt;</span> research --status</div>
+        <div class="tc-line tc-comment">Comparative performance study: HTTP/1.1 vs HTTP/2 vs HTTP/3</div>
+        <div class="tc-line tc-comment">1000 requests / protocol — response time, TTFB, RTT, jitter, loss</div>
+        <div class="tc-line"><span class="prompt">&gt;</span> next --milestone</div>
+        <div class="tc-line tc-comment">journal submission in progress_</div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Yunlong Wang</p>
+</footer>
+
+<script type="module" src="js/script.js"></script>
+</body>
+</html>

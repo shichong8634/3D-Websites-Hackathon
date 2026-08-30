@@ -1,0 +1,410 @@
+/* ===========================================================
+   Yunlong's Switch Cartridge Shelf — design tokens
+   =========================================================== */
+:root{
+    --bg:            #14121A;   /* deep plum-black, not pure black */
+    --wood:          #3B2A20;   /* cartridge shelf */
+    --wood-light:    #56392A;
+    --cart-red:      #E60012;   /* Nintendo cartridge red */
+    --glow-cyan:     #4CE0D2;   /* holographic screen glow */
+    --amber:         #FFC857;   /* shelf label lighting */
+    --ink:           #EDE6DA;   /* off-white text */
+    --ink-dim:       #A79E92;
+    --panel:         rgba(20,18,26,0.86);
+
+    --font-display: 'Bebas Neue', 'Arial Narrow', sans-serif;
+    --font-body:    'Work Sans', 'Segoe UI', sans-serif;
+    --font-mono:    'JetBrains Mono', 'Consolas', monospace;
+}
+
+*{ box-sizing: border-box; }
+
+body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+}
+
+/* ---------- Nav ---------- */
+.navbar{
+    width:100%;
+    height:60px;
+    font-size:25px;
+    background:rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:50px;
+    position:relative;
+    z-index:20;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:var(--ink-dim);
+    background:#221f28;
+    padding:10px 25px;
+    border-radius:6px;
+    transition:0.25s;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:0.03em;
+    font-family: var(--font-mono);
+}
+
+.navbar a:hover{
+    background:var(--cart-red);
+    color:white;
+    transform:translateY(-2px);
+}
+
+.title{
+    width:100%;
+    text-align:center;
+    color:var(--ink);
+    font-family: var(--font-display);
+    font-size:64px;
+    letter-spacing:0.03em;
+    font-weight:400;
+    text-shadow: 0 0 18px rgba(230,0,18,0.35);
+}
+
+hr{
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin: 0;
+}
+
+/* ---------- Legacy body background (about/gallery/contact) ---------- */
+body.legacy-page{
+    background-image:url("../images/background/background.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+body.legacy-page::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background: rgba(20,18,26,0.72);
+    z-index:-1;
+}
+
+.contact-form{
+    background:rgba(255,255,255,0.04);
+    color:var(--ink);
+    font-family: var(--font-body);
+    width:420px;
+    margin:60px auto;
+    padding:30px;
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;
+    box-shadow:0 0 25px rgba(0,0,0,.4);
+}
+.contact-form input, .contact-form textarea{
+    width:100%;
+    background:rgba(0,0,0,0.35);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:6px;
+    color:var(--ink);
+    padding:8px 10px;
+    font-family: var(--font-body);
+}
+.contact-form button{
+    background: var(--cart-red);
+    color:white;
+    border:none;
+    padding:10px 22px;
+    border-radius:6px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.2s;
+}
+.contact-form button:hover{ background:#ff2536; }
+
+.text{
+    color: var(--amber);
+    font-size:20px;
+    font-weight:600;
+}
+
+h2{ font-family: var(--font-display); letter-spacing:0.02em; font-weight:400; font-size:32px; }
+
+footer{
+    text-align:center;
+    padding:24px 0;
+    color:var(--ink-dim);
+    font-family: var(--font-mono);
+    font-size:13px;
+}
+
+/* ===========================================================
+   3D Cartridge Hall (index.html)
+   =========================================================== */
+.hero-3d{
+    position:relative;
+    width:100%;
+    height:88vh;
+    min-height:560px;
+    overflow:hidden;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(255,200,87,0.08), transparent 55%),
+        linear-gradient(var(--bg), #0d0c11);
+}
+
+#cart-canvas{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+}
+
+.hero-caption{
+    position:absolute;
+    top:28px;
+    left:0;
+    right:0;
+    text-align:center;
+    pointer-events:none;
+    z-index:5;
+}
+.hero-caption h1{
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 78px);
+    margin:0;
+    letter-spacing:0.02em;
+    text-shadow: 0 0 24px rgba(230,0,18,0.4);
+}
+.hero-caption p{
+    font-family: var(--font-mono);
+    color: var(--ink-dim);
+    margin:6px 0 0;
+    font-size:14px;
+    letter-spacing:0.04em;
+}
+
+.hint-tag{
+    position:absolute;
+    bottom:22px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family: var(--font-mono);
+    font-size:12px;
+    color: var(--ink-dim);
+    background: rgba(0,0,0,0.35);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:8px 16px;
+    border-radius:999px;
+    z-index:5;
+    animation: floaty 2.6s ease-in-out infinite;
+}
+@keyframes floaty{
+    0%,100%{ transform:translateX(-50%) translateY(0); }
+    50%{ transform:translateX(-50%) translateY(-6px); }
+}
+
+/* HUD panel — styled like a Switch game-select card */
+.hud{
+    position:absolute;
+    right:24px;
+    bottom:24px;
+    width:300px;
+    background: var(--panel);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:14px;
+    padding:18px 20px;
+    z-index:6;
+    backdrop-filter: blur(8px);
+    transform: translateY(12px);
+    opacity:0;
+    transition: 0.35s ease;
+}
+.hud.active{
+    opacity:1;
+    transform:translateY(0);
+}
+.hud .hud-empty{
+    color: var(--ink-dim);
+    font-family: var(--font-mono);
+    font-size:13px;
+}
+.hud .hud-code{
+    font-family: var(--font-mono);
+    font-size:12px;
+    color: var(--glow-cyan);
+    letter-spacing:0.08em;
+}
+.hud h3{
+    font-family: var(--font-display);
+    font-size:28px;
+    margin:4px 0 6px;
+    letter-spacing:0.01em;
+}
+.hud p{
+    font-size:13px;
+    color: var(--ink-dim);
+    line-height:1.5;
+    margin:0;
+}
+.hud .hud-bar{
+    height:4px;
+    border-radius:2px;
+    margin-top:12px;
+    background: linear-gradient(90deg, var(--cart-red), var(--amber));
+}
+
+/* ---------- Bio / research easter-egg strip ---------- */
+.bio-strip{
+    max-width:920px;
+    margin:0 auto;
+    padding:70px 24px 90px;
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:40px;
+    align-items:start;
+}
+@media (max-width: 760px){
+    .bio-strip{ grid-template-columns: 1fr; }
+}
+.bio-strip h2{ margin-top:0; }
+.bio-strip p{ color:var(--ink-dim); line-height:1.7; font-size:15px; }
+
+.terminal-card{
+    background:#0d0c11;
+    border:1px solid rgba(76,224,210,0.25);
+    border-radius:10px;
+    padding:18px 20px;
+    font-family: var(--font-mono);
+    font-size:12.5px;
+    color: var(--glow-cyan);
+    box-shadow: 0 0 30px rgba(76,224,210,0.06);
+}
+.terminal-card .tc-head{
+    display:flex;
+    gap:6px;
+    margin-bottom:12px;
+}
+.terminal-card .tc-dot{
+    width:9px; height:9px; border-radius:50%;
+    background: var(--ink-dim);
+    opacity:0.5;
+}
+.terminal-card .tc-line{ margin: 4px 0; color: var(--ink); }
+.terminal-card .tc-line .prompt{ color: var(--amber); margin-right:6px; }
+.terminal-card .tc-comment{ color: var(--ink-dim); }
+
+/* ===========================================================
+   Arcade Screen Row (gallery.html)
+   =========================================================== */
+.gallery-hero{
+    position:relative;
+    width:100%;
+    height:82vh;
+    min-height:520px;
+    overflow:hidden;
+    background:
+        radial-gradient(ellipse at 50% 15%, rgba(76,224,210,0.08), transparent 55%),
+        linear-gradient(var(--bg), #0d0c11);
+}
+#gallery-canvas{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+}
+.gallery-caption{
+    position:absolute;
+    top:28px; left:0; right:0;
+    text-align:center;
+    pointer-events:none;
+    z-index:5;
+}
+.gallery-caption h1{
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5.5vw, 68px);
+    margin:0;
+    text-shadow: 0 0 24px rgba(76,224,210,0.35);
+}
+.gallery-caption p{
+    font-family: var(--font-mono);
+    color: var(--ink-dim);
+    margin:6px 0 0;
+    font-size:14px;
+}
+
+/* ---------- Lightbox / photo reel ---------- */
+.reel-overlay{
+    position:fixed;
+    inset:0;
+    background: rgba(10,9,13,0.92);
+    backdrop-filter: blur(6px);
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.25s ease;
+}
+.reel-overlay.open{
+    opacity:1;
+    pointer-events:auto;
+}
+.reel-head{
+    text-align:center;
+    margin-bottom:18px;
+}
+.reel-head h2{ margin:0 0 4px; }
+.reel-head span{
+    font-family: var(--font-mono);
+    color: var(--ink-dim);
+    font-size:12px;
+}
+.reel-track{
+    display:flex;
+    gap:22px;
+    overflow-x:auto;
+    scroll-snap-type: x mandatory;
+    max-width:90vw;
+    padding: 20px 10vw;
+    perspective: 1200px;
+}
+.reel-track img{
+    scroll-snap-align:center;
+    height:52vh;
+    max-height:480px;
+    border-radius:10px;
+    flex-shrink:0;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    transition: transform 0.35s ease;
+    transform: rotateY(6deg) scale(0.94);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.reel-track img.is-center{
+    transform: rotateY(0deg) scale(1);
+}
+.reel-close{
+    position:absolute;
+    top:24px; right:28px;
+    background:none;
+    border:1px solid rgba(255,255,255,0.2);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size:13px;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+}
+.reel-close:hover{ border-color: var(--cart-red); color: var(--cart-red); }
+.reel-hint{
+    margin-top:14px;
+    font-family: var(--font-mono);
+    font-size:12px;
+    color: var(--ink-dim);
+}

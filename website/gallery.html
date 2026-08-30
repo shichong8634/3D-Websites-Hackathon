@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gallery — Yunlong's Switch Journey</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="gallery-hero">
+    <canvas id="gallery-canvas"></canvas>
+
+    <div class="gallery-caption">
+        <h1>The Arcade Row</h1>
+        <p>drag to look around &middot; click a screen to power it on</p>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Yunlong Wang</p>
+</footer>
+
+<!-- photo reel lightbox -->
+<div class="reel-overlay" id="reel-overlay">
+    <button class="reel-close" id="reel-close">close ✕</button>
+    <div class="reel-head">
+        <h2 id="reel-title">Game</h2>
+        <span id="reel-count">0 photos</span>
+    </div>
+    <div class="reel-track" id="reel-track"></div>
+    <div class="reel-hint">scroll or drag sideways to flip through</div>
+</div>
+
+<script type="module" src="js/gallery.js"></script>
+</body>
+</html>
