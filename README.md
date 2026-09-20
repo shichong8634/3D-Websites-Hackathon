@@ -85,11 +85,17 @@ One of the main challenges was making the 3D objects feel like actual game cartr
 
 https://3-d-websites-hackathon-project-kuncya8vw-yunlong-wang.vercel.app/
 
+## YouTube video demonstration link
+
+https://www.youtube.com/watch?v=Oy01lopLcTg&list=PLXygxKw3MIOM
+
+
 ## Hackathon Project
 
 This project was originally created for a 3D web development hackathon.
 
 The idea was to transform a traditional personal Nintendo Switch game collection website into an interactive 3D experience.
+You can also view the detailed content of the project I submitted on the devpost official website, which can be found at: https://devpost.com/software/the-cartridge-shelf
 
 ## Author
 
