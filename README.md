@@ -81,9 +81,6 @@ Through this project, I learned how to:
 
 One of the main challenges was making the 3D objects feel like actual game cartridges rather than generic 3D shapes. Designing the interaction around objects from my own game collection helped make the website more personal and interactive.
 
-## Web App
-
-https://devpost.com/software/the-cartridge-shelf
 
 ## YouTube video demonstration link
 
@@ -97,7 +94,7 @@ This project was originally created for a 3D web development hackathon.
 The idea was to transform a traditional personal Nintendo Switch game collection website into an interactive 3D experience.
 You can also view the detailed content of the project I submitted on the devpost official website, which can be found at: https://devpost.com/software/the-cartridge-shelf
 
-![Screenshots of the application in operation](screenshot/Screenshots of the application in operation.png)
+![Screenshots of the application in operation](screenshot/Screenshots-of-the-application-in-operation.png)
 
 ## Author
 
