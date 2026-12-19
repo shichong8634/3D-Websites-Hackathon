@@ -97,6 +97,8 @@ This project was originally created for a 3D web development hackathon.
 The idea was to transform a traditional personal Nintendo Switch game collection website into an interactive 3D experience.
 You can also view the detailed content of the project I submitted on the devpost official website, which can be found at: https://devpost.com/software/the-cartridge-shelf
 
+![Screenshots of the application in operation](screenshot/Screenshots of the application in operation.png)
+
 ## Author
 
 Yunlong Wang
