@@ -83,7 +83,7 @@ One of the main challenges was making the 3D objects feel like actual game cartr
 
 ## Web App
 
-https://3-d-websites-hackathon-project-kuncya8vw-yunlong-wang.vercel.app/](https://devpost.com/software/the-cartridge-shelf
+https://devpost.com/software/the-cartridge-shelf
 
 ## YouTube video demonstration link
 
